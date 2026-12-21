@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fico d'India Casa Vacanze | Centro Storico di Trapani</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (Serif) & Inter (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#12263A',
+              light: '#1B3A57',
+              dark: '#0A1724'
+            },
+            cream: {
+              DEFAULT: '#FAF7F2',
+              dark: '#F0EAE1'
+            },
+            ochre: {
+              DEFAULT: '#C89B3C',
+              light: '#DFB75E',
+              dark: '#A67E2B'
+            },
+            cactus: {
+              DEFAULT: '#3E6B48',
+              light: '#52875E',
+              dark: '#2D5035'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes heroZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    .hero-bg-animate {
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    .header-scrolled {
+      background-color: rgba(18, 38, 58, 0.96);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-cream text-navy font-sans antialiased selection:bg-ochre selection:text-white overflow-x-hidden">
+
+  <!-- Navigazione Fissa / Trasparente -->
+  <header id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 text-white py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+      <!-- Logo & Nome -->
+      <a href="#home" class="flex items-center space-x-3 group">
+        <img
+          src="img/logo.jpg"
+          onerror="this.src='https://placehold.co/100x100/C89B3C/12263A?text=FI'"
+          alt="Logo Fico d'India Casa Vacanze"
+          class="w-12 h-12 rounded-full object-cover border-2 border-ochre shadow-md group-hover:scale-105 transition-transform bg-cream"
+        />
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide leading-none">Fico d'India</span>
+          <span data-i18n="brand_sub" class="text-[10px] uppercase tracking-[0.2em] text-ochre-light mt-0.5">Casa Vacanze • Trapani</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden lg:flex items-center space-x-6 text-sm font-medium tracking-wide">
+        <a href="#home" data-i18n="nav_home" class="hover:text-ochre transition-colors">Home</a>
+        <a href="#dimora" data-i18n="nav_dimora" class="hover:text-ochre transition-colors">La Dimora</a>
+        <a href="#appartamenti" data-i18n="nav_appartamenti" class="hover:text-ochre transition-colors">Appartamenti</a>
+        <a href="#prezzi" data-i18n="nav_prezzi" class="hover:text-ochre transition-colors">Prezzi</a>
+        <a href="#galleria" data-i18n="nav_galleria" class="hover:text-ochre transition-colors">Galleria</a>
+        <a href="#dove-siamo" data-i18n="nav_dove" class="hover:text-ochre transition-colors">Dove Siamo</a>
+        <a href="#contatti" data-i18n="nav_contatti" class="px-5 py-2.5 rounded-full bg-ochre text-navy font-semibold hover:bg-ochre-light transition-all shadow-md">Contatti</a>
+
+        <!-- Selettore Lingua Desktop -->
+        <div class="flex items-center bg-white/10 rounded-full p-1 border border-white/20 text-xs">
+          <button type="button" onclick="setLanguage('it')" id="btn-it" class="px-2.5 py-1 rounded-full font-semibold transition-colors bg-ochre text-navy">IT</button>
+          <button type="button" onclick="setLanguage('en')" id="btn-en" class="px-2.5 py-1 rounded-full font-semibold transition-colors text-white hover:text-ochre-light">EN</button>
+        </div>
+      </nav>
+
+      <!-- Controlli Mobile -->
+      <div class="flex items-center space-x-2 lg:hidden">
+        <div class="flex items-center bg-white/10 rounded-full p-0.5 border border-white/20 text-[11px]">
+          <button type="button" onclick="setLanguage('it')" id="btn-it-m" class="px-2 py-1 rounded-full font-semibold transition-colors bg-ochre text-navy">IT</button>
+          <button type="button" onclick="setLanguage('en')" id="btn-en-m" class="px-2 py-1 rounded-full font-semibold transition-colors text-white">EN</button>
+        </div>
+        <button id="mobile-menu-btn" aria-label="Apri menu" class="p-2 rounded-lg text-white hover:bg-white/10 transition-colors">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy-dark/98 border-t border-white/10 px-6 py-5 space-y-4">
+      <a href="#home" data-i18n="nav_home" class="mobile-link block text-white hover:text-ochre py-1.5 font-medium">Home</a>
+      <a href="#dimora" data-i18n="nav_dimora" class="mobile-link block text-white hover:text-ochre py-1.5 font-medium">La Dimora</a>
+      <a href="#appartamenti" data-i18n="nav_appartamenti" class="mobile-link block text-white hover:text-ochre py-1.5 font-medium">Appartamenti</a>
+      <a href="#prezzi" data-i18n="nav_prezzi" class="mobile-link block text-white hover:text-ochre py-1.5 font-medium">Prezzi</a>
+      <a href="#galleria" data-i18n="nav_galleria" class="mobile-link block text-white hover:text-ochre py-1.5 font-medium">Galleria</a>
+      <a href="#dove-siamo" data-i18n="nav_dove" class="mobile-link block text-white hover:text-ochre py-1.5 font-medium">Dove Siamo</a>
+      <a href="#contatti" data-i18n="nav_cta" class="mobile-link block text-center mt-2 px-5 py-3 rounded-full bg-ochre text-navy font-semibold hover:bg-ochre-light">Richiedi Disponibilità</a>
+    </div>
+  </header>
+
+  <!-- 1. HERO SECTION -->
+  <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-navy">
+    <div class="absolute inset-0 overflow-hidden">
+      <img
+        src="img/panorama-trapani.jpg"
+        onerror="this.src='https://placehold.co/1920x1080/12263A/FAF7F2?text=Trapani+e+il+Mare+di+Sicilia'"
+        alt="Panorama di Trapani, mare e Isole Egadi"
+        class="w-full h-full object-cover object-center hero-bg-animate opacity-90"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-navy/60 via-navy/35 to-navy/75"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white pt-20">
+      <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-ochre/40 text-ochre-light text-xs sm:text-sm uppercase tracking-[0.2em] mb-6">
+        <i class="fa-solid fa-location-dot text-ochre"></i>
+        <span data-i18n="hero_badge">Nel cuore di Trapani, tra mare storia e tradizioni</span>
+      </div>
+
+      <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6 drop-shadow-lg">
+        Fico d'India<br><span data-i18n="hero_subtitle" class="text-3xl sm:text-5xl font-normal italic text-ochre-light">Casa Vacanze</span>
+      </h1>
+
+      <p data-i18n="hero_desc" class="font-serif italic text-lg sm:text-2xl text-cream/95 max-w-2xl mx-auto mb-10 leading-relaxed drop-shadow">
+        Appartamento ristrutturato con volte storiche, vista mare e Cattedrale, a due passi dalla spiaggia e dagli imbarchi per le Isole Egadi.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#appartamenti" data-i18n="hero_btn1" class="w-full sm:w-auto px-8 py-4 rounded-full bg-ochre text-navy font-semibold text-base hover:bg-ochre-light transition-all shadow-lg hover:shadow-ochre/30 transform hover:-translate-y-0.5">
+          Scopri gli Appartamenti
+        </a>
+        <a href="#prezzi" data-i18n="hero_btn2" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/10 backdrop-blur-sm border border-white/30 text-white font-medium text-base hover:bg-white/20 transition-all">
+          Vedi Tariffe 2026
+        </a>
+      </div>
+    </div>
+
+    <a href="#dimora" aria-label="Scorri verso La Dimora" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white/70 hover:text-ochre transition-colors animate-bounce">
+      <i class="fa-solid fa-chevron-down text-2xl"></i>
+    </a>
+  </section>
+
+  <!-- 2. LA DIMORA -->
+  <section id="dimora" class="py-20 sm:py-28 bg-cream relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-6 reveal">
+          <div class="flex items-center space-x-3 mb-4">
+            <span class="w-10 h-0.5 bg-ochre"></span>
+            <span data-i18n="dimora_tag" class="text-cactus font-semibold uppercase tracking-[0.2em] text-xs">La Dimora</span>
+          </div>
+          <h2 data-i18n="dimora_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy mb-6 leading-tight">
+            Un autentico rifugio ottocentesco
+          </h2>
+          <p data-i18n="dimora_p1" class="text-lg text-navy/85 leading-relaxed mb-5 font-light">
+            Appartamento posizionato in un <strong>palazzo risalente alla fine dell’800, secondo piano (senza ascensore)</strong> nel centro storico di Trapani. Il recente intervento di ristrutturazione ha riportato alla luce le tipiche <strong>volte alla “trapanese”, realizzate in tavelline di terracotta</strong>, valorizzate da un gioco di luci.
+          </p>
+          <p data-i18n="dimora_p2" class="text-base text-navy/75 leading-relaxed mb-5">
+            La posizione strategica vi permetterà di raggiungere a piedi la spiaggia, i monumenti e l'imbarco alle Isole Egadi. Ubicato tra il corso principale (<strong>Corso Vittorio Emanuele</strong>) e <strong>Via Torrearsa</strong> — aree pedonali nelle quali si svolge la movida, con negozi, ristoranti, pub, bar e street food tipici.
+          </p>
+          <p data-i18n="dimora_quote" class="text-base text-navy/75 leading-relaxed mb-8 italic border-l-2 border-ochre pl-4">
+            "La passione per i viaggi, due figli sposati con persone del nord Europa tra Francia ed Inghilterra, hanno fatto crescere in noi la voglia di fare conoscere ad altri la nostra storia, il patrimonio artistico/monumentale, la nostra gastronomia e le bellezze naturalistiche."
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 pt-4 border-t border-navy/10">
+            <div class="flex items-start space-x-3">
+              <div class="w-10 h-10 rounded-full bg-cactus/10 text-cactus flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-landmark"></i>
+              </div>
+              <div>
+                <h4 data-i18n="dimora_f1_t" class="font-semibold text-navy text-sm">Palazzo di Fine '800</h4>
+                <p data-i18n="dimora_f1_d" class="text-xs text-navy/70 mt-0.5">2° piano (senza ascensore)</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-3">
+              <div class="w-10 h-10 rounded-full bg-ochre/15 text-ochre-dark flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-language"></i>
+              </div>
+              <div>
+                <h4 data-i18n="dimora_f2_t" class="font-semibold text-navy text-sm">Lingua parlata</h4>
+                <p data-i18n="dimora_f2_d" class="text-xs text-navy/70 mt-0.5">Italiano</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 reveal relative">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white">
+            <img
+              src="img/cucina.jpg"
+              onerror="this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80'"
+              alt="Interni con volte alla trapanese in terracotta"
+              class="w-full h-[380px] sm:h-[460px] object-cover"
+            />
+          </div>
+          <div class="hidden sm:flex items-center space-x-4 bg-navy text-white p-5 rounded-2xl shadow-xl absolute -bottom-6 -left-6 max-w-xs border border-ochre/30">
+            <div class="text-ochre text-3xl font-serif font-bold">800</div>
+            <div data-i18n="dimora_badge" class="text-xs text-cream/85 leading-snug">
+              Stile e charme siciliano nel cuore pedonale di Trapani.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. GLI APPARTAMENTI -->
+  <section id="appartamenti" class="py-20 sm:py-28 bg-cream-dark">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span data-i18n="apt_tag" class="text-cactus font-semibold uppercase tracking-[0.2em] text-xs">Ospitalità & Comfort</span>
+        <h2 data-i18n="apt_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy mt-2 mb-4">
+          I Nostri Appartamenti
+        </h2>
+        <p data-i18n="apt_sub" class="text-navy/75 text-base sm:text-lg">
+          Due soluzioni luminose e ristrutturate, con volte storiche in terracotta e balconi con vista mare e Cattedrale.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- Card 1: Opuntia -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-navy/5 flex flex-col reveal">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="img/opuntia.jpg"
+              onerror="this.src='https://placehold.co/800x600/3E6B48/FAF7F2?text=Appartamento+Opuntia'"
+              alt="Appartamento Opuntia"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span data-i18n="apt1_badge" class="absolute top-4 left-4 bg-ochre text-navy text-xs font-semibold px-3 py-1 rounded-full">1 Camera + Divano Letto</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 data-i18n="apt1_title" class="font-serif text-2xl font-bold text-navy mb-2">Appartamento "Opuntia"</h3>
+            <p data-i18n="apt1_desc" class="text-sm text-navy/75 mb-5 flex-grow leading-relaxed">
+              Con <strong>camera letto matrimoniale</strong>, <strong>soggiorno con divano letto</strong> e <strong>balconi vista mare e Cattedrale</strong>.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 text-xs text-cactus font-medium">
+              <span class="px-2.5 py-1 rounded-full bg-cactus/10"><i class="fa-solid fa-bed mr-1"></i><span data-i18n="tag_double">Matrimoniale</span></span>
+              <span class="px-2.5 py-1 rounded-full bg-cactus/10"><i class="fa-solid fa-couch mr-1"></i><span data-i18n="tag_sofa">Divano Letto</span></span>
+              <span class="px-2.5 py-1 rounded-full bg-cactus/10"><i class="fa-solid fa-water mr-1"></i><span data-i18n="tag_view">Balconi Vista Mare & Cattedrale</span></span>
+            </div>
+            <button onclick="selectApartment('Appartamento Opuntia')" data-i18n="btn_availability" class="w-full py-3 rounded-xl bg-navy text-white font-medium text-sm hover:bg-ochre hover:text-navy transition-colors">
+              Richiedi Disponibilità
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Fico d'India -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-navy/5 flex flex-col reveal">
+          <div class="relative h-64 overflow-hidden">
+            <img
+              src="img/fico-dindia.jpg"
+              onerror="this.src='https://placehold.co/800x600/12263A/FAF7F2?text=Appartamento+Fico+d+India'"
+              alt="Appartamento Fico d'India"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+            <span data-i18n="apt2_badge" class="absolute top-4 left-4 bg-navy/90 text-white text-xs font-medium px-3 py-1 rounded-full">2 Camere da Letto</span>
+          </div>
+          <div class="p-6 flex flex-col flex-grow">
+            <h3 data-i18n="apt2_title" class="font-serif text-2xl font-bold text-navy mb-2">Appartamento "Fico d'India"</h3>
+            <p data-i18n="apt2_desc" class="text-sm text-navy/75 mb-5 flex-grow leading-relaxed">
+              Con <strong>due camere da letto</strong> e <strong>balconi vista mare e Cattedrale</strong> per vivere il cuore di Trapani in totale comfort.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6 text-xs text-cactus font-medium">
+              <span class="px-2.5 py-1 rounded-full bg-cactus/10"><i class="fa-solid fa-bed mr-1"></i><span data-i18n="tag_2beds">2 Camere da Letto</span></span>
+              <span class="px-2.5 py-1 rounded-full bg-cactus/10"><i class="fa-solid fa-water mr-1"></i><span data-i18n="tag_view">Balconi Vista Mare & Cattedrale</span></span>
+            </div>
+            <button onclick="selectApartment('Appartamento Fico d\'India')" data-i18n="btn_availability" class="w-full py-3 rounded-xl bg-navy text-white font-medium text-sm hover:bg-ochre hover:text-navy transition-colors">
+              Richiedi Disponibilità
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dotazioni Cucina -->
+      <div class="mt-12 max-w-5xl mx-auto bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-navy/5 reveal">
+        <h3 data-i18n="kitchen_title" class="font-serif text-xl font-bold text-navy mb-4 flex items-center space-x-2">
+          <i class="fa-solid fa-utensils text-ochre"></i>
+          <span>Dotazioni Cucina</span>
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm text-navy/80">
+          <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-cactus text-xs"></i><span data-i18n="k1">Bollitore elettrico</span></div>
+          <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-cactus text-xs"></i><span data-i18n="k2">Pentolame / Utensili</span></div>
+          <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-cactus text-xs"></i><span data-i18n="k3">Tostapane</span></div>
+          <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-cactus text-xs"></i><span data-i18n="k4">Macchina caffè a cialde</span></div>
+          <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-cactus text-xs"></i><span data-i18n="k5">Bilancia pesa alimenti</span></div>
+          <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-cactus text-xs"></i><span data-i18n="k6">Frullatore</span></div>
+          <div class="flex items-center space-x-2"><i class="fa-solid fa-check text-cactus text-xs"></i><span data-i18n="k7">Forno a microonde</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. TARIFFE / PREZZI 2026 -->
+  <section id="prezzi" class="py-20 sm:py-28 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span data-i18n="price_tag" class="text-cactus font-semibold uppercase tracking-[0.2em] text-xs">Listino Ufficiale</span>
+        <h2 data-i18n="price_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy mt-2 mb-4">
+          Tariffe Anno 2026
+        </h2>
+        <p data-i18n="price_sub" class="text-navy/75 text-base sm:text-lg">
+          Prezzi per notte validi sia per l'appartamento <strong>"Fico d'India"</strong> che per <strong>"Opuntia"</strong> — <span class="text-cactus font-semibold">soggiorno minimo 4 notti</span>.
+        </p>
+      </div>
+
+      <!-- Tabella Principale -->
+      <div class="bg-white rounded-3xl shadow-xl border border-navy/10 overflow-hidden reveal">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-navy text-white text-xs uppercase tracking-wider">
+              <tr>
+                <th data-i18n="th_month" class="px-6 py-4">Mese</th>
+                <th data-i18n="th_4p" class="px-4 py-4 text-center">4 Persone</th>
+                <th data-i18n="th_3p" class="px-4 py-4 text-center">3 Persone</th>
+                <th data-i18n="th_2p" class="px-4 py-4 text-center">2 Persone</th>
+                <th data-i18n="th_1p" class="px-4 py-4 text-center">1 Persona</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-navy/10">
+              <tr class="hover:bg-cream/60 transition-colors">
+                <td class="px-6 py-4 font-semibold text-navy flex items-center space-x-2"><span class="w-2.5 h-2.5 rounded-full bg-yellow-400"></span><span data-i18n="m_low">Gennaio, Febbraio, Marzo, Novembre, Dicembre</span></td>
+                <td class="px-4 py-4 text-center font-bold text-navy">€ 80,00</td>
+                <td class="px-4 py-4 text-center">€ 65,00</td>
+                <td class="px-4 py-4 text-center">€ 50,00</td>
+                <td class="px-4 py-4 text-center">€ 40,00</td>
+              </tr>
+              <tr class="hover:bg-cream/60 transition-colors">
+                <td class="px-6 py-4 font-semibold text-navy flex items-center space-x-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span><span data-i18n="m_mid">Aprile*, Maggio, Ottobre</span></td>
+                <td class="px-4 py-4 text-center font-bold text-navy">€ 90,00</td>
+                <td class="px-4 py-4 text-center">€ 75,00</td>
+                <td class="px-4 py-4 text-center">€ 60,00</td>
+                <td class="px-4 py-4 text-center">€ 45,00</td>
+              </tr>
+              <tr class="hover:bg-cream/60 transition-colors">
+                <td class="px-6 py-4 font-semibold text-navy flex items-center space-x-2"><span class="w-2.5 h-2.5 rounded-full bg-cactus"></span><span data-i18n="m_high">Giugno, Settembre</span></td>
+                <td class="px-4 py-4 text-center font-bold text-navy">€ 110,00</td>
+                <td class="px-4 py-4 text-center">€ 90,00</td>
+                <td class="px-4 py-4 text-center">€ 70,00</td>
+                <td class="px-4 py-4 text-center">€ 50,00</td>
+              </tr>
+              <tr class="bg-ochre/10 hover:bg-ochre/15 transition-colors">
+                <td class="px-6 py-4 font-semibold text-navy flex items-center space-x-2"><span class="w-2.5 h-2.5 rounded-full bg-red-600"></span><span data-i18n="m_peak">Luglio, Agosto</span></td>
+                <td class="px-4 py-4 text-center font-bold text-navy">€ 135,00</td>
+                <td class="px-4 py-4 text-center font-semibold">€ 100,00</td>
+                <td class="px-4 py-4 text-center font-semibold">€ 80,00</td>
+                <td class="px-4 py-4 text-center font-semibold">€ 60,00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div data-i18n="easter_note" class="bg-cream-dark/70 px-6 py-3 text-xs text-navy/75 border-t border-navy/10">
+          * Settimana dal 2 al 7 aprile: supplemento del 10%.
+        </div>
+      </div>
+
+      <!-- Sconti, Pagamento, Tassa di Soggiorno e Note -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 reveal">
+        <!-- Sconti -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-navy/5">
+          <h3 data-i18n="disc_title" class="font-serif text-xl font-bold text-navy mb-4 flex items-center space-x-2">
+            <i class="fa-solid fa-percent text-ochre"></i>
+            <span>Sconti Soggiorni Lunghi</span>
+          </h3>
+          <ul class="space-y-3 text-sm">
+            <li class="flex justify-between items-center pb-2 border-b border-navy/10">
+              <span data-i18n="d7_l" class="font-medium">7 notti</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cactus/10 text-cactus font-bold">-10%</span>
+            </li>
+            <li class="flex justify-between items-start pb-2 border-b border-navy/10">
+              <div>
+                <span data-i18n="d15_l" class="font-medium block">15 notti</span>
+                <span data-i18n="d15_n" class="text-xs text-navy/60">1 cambio lenzuola gratis</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-cactus/10 text-cactus font-bold">-15%</span>
+            </li>
+            <li class="flex justify-between items-start">
+              <div>
+                <span data-i18n="d30_l" class="font-medium block">30 notti</span>
+                <span data-i18n="d30_n" class="text-xs text-navy/60">3 cambi lenzuola gratis</span>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-cactus/10 text-cactus font-bold">-20%</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Pagamento e Tassa di Soggiorno -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-navy/5">
+          <h3 data-i18n="pay_title" class="font-serif text-xl font-bold text-navy mb-4 flex items-center space-x-2">
+            <i class="fa-solid fa-wallet text-ochre"></i>
+            <span>Pagamento & Tassa</span>
+          </h3>
+          <p data-i18n="pay_desc" class="text-sm text-navy/80 mb-4 leading-relaxed">
+            <strong>Modalità di pagamento:</strong> anticipo del <strong>10%</strong> alla prenotazione e saldo al check-in.
+          </p>
+          <div class="bg-cream rounded-xl p-4 border border-navy/10 text-sm">
+            <h4 data-i18n="tax_title" class="font-semibold text-navy mb-1">Tassa di Soggiorno</h4>
+            <p data-i18n="tax_d1" class="text-navy/80">• € 2,50 a persona al giorno (max 5 gg.)</p>
+            <p data-i18n="tax_d2" class="text-navy/70 text-xs mt-1">• Bambini sotto i 10 anni esenti</p>
+          </div>
+        </div>
+
+        <!-- Note & Regole -->
+        <div class="bg-white rounded-2xl p-6 shadow-md border border-navy/5">
+          <h3 data-i18n="notes_title" class="font-serif text-xl font-bold text-navy mb-4 flex items-center space-x-2">
+            <i class="fa-solid fa-circle-info text-ochre"></i>
+            <span>Incluso & Regole</span>
+          </h3>
+          <ul class="space-y-2 text-sm text-navy/80">
+            <li class="flex items-start space-x-2"><i class="fa-solid fa-check text-cactus mt-1 text-xs"></i><span data-i18n="n1">Pulizia finale appartamento gratis</span></li>
+            <li class="flex items-start space-x-2"><i class="fa-solid fa-check text-cactus mt-1 text-xs"></i><span data-i18n="n2">Detersivi e carta igienica gratis</span></li>
+            <li class="flex items-start space-x-2"><i class="fa-solid fa-check text-cactus mt-1 text-xs"></i><span data-i18n="n3">Culla disponibile a richiesta, gratis</span></li>
+            <li class="flex items-start space-x-2"><i class="fa-solid fa-check text-cactus mt-1 text-xs"></i><span data-i18n="n4">Bimbi fino a 2 anni gratis</span></li>
+            <li class="flex items-start space-x-2"><i class="fa-solid fa-ban text-red-500 mt-1 text-xs"></i><span data-i18n="n5">Non fumatori</span></li>
+            <li class="flex items-start space-x-2"><i class="fa-solid fa-ban text-red-500 mt-1 text-xs"></i><span data-i18n="n6">Non sono ammessi animali</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. POSIZIONE & COLLEGAMENTI -->
+  <section id="esperienze" class="py-20 sm:py-28 bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span data-i18n="loc_tag" class="text-ochre font-semibold uppercase tracking-[0.2em] text-xs">Posizione Centrale</span>
+        <h2 data-i18n="loc_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 mb-4">
+          Posizione & Collegamenti
+        </h2>
+        <p data-i18n="loc_sub" class="text-cream/80 text-base sm:text-lg">
+          Vicino alla spiaggia, alle fermate di bus e ai terminal di aliscafi e navi.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-navy-light/70 border border-white/10 rounded-2xl p-6 hover:border-ochre/50 transition-colors reveal">
+          <div class="w-12 h-12 rounded-xl bg-ochre/20 text-ochre flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-umbrella-beach"></i>
+          </div>
+          <h3 data-i18n="l1_t" class="font-serif text-xl font-bold mb-2">Spiaggia & Storia</h3>
+          <p data-i18n="l1_d" class="text-sm text-cream/75 leading-relaxed">
+            La spiaggia cittadina ed i siti di interesse storico del centro città sono raggiungibili a piedi in pochi minuti.
+          </p>
+        </div>
+
+        <div class="bg-navy-light/70 border border-white/10 rounded-2xl p-6 hover:border-ochre/50 transition-colors reveal">
+          <div class="w-12 h-12 rounded-xl bg-ochre/20 text-ochre flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-ship"></i>
+          </div>
+          <h3 data-i18n="l2_t" class="font-serif text-xl font-bold mb-2">Isole Egadi</h3>
+          <p data-i18n="l2_d" class="text-sm text-cream/75 leading-relaxed">
+            Vicino ai collegamenti con le Isole Egadi e al terminal di aliscafi e navi.
+          </p>
+        </div>
+
+        <div class="bg-navy-light/70 border border-white/10 rounded-2xl p-6 hover:border-ochre/50 transition-colors reveal">
+          <div class="w-12 h-12 rounded-xl bg-ochre/20 text-ochre flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-bus"></i>
+          </div>
+          <h3 data-i18n="l3_t" class="font-serif text-xl font-bold mb-2">Bus & Aeroporti</h3>
+          <p data-i18n="l3_d" class="text-sm text-cream/75 leading-relaxed">
+            Vicino alla fermata dei bus per gli aeroporti di Trapani Birgi e Palermo Punta Raisi, per Erice, San Vito Lo Capo e Palermo città.
+          </p>
+        </div>
+
+        <div class="bg-navy-light/70 border border-white/10 rounded-2xl p-6 hover:border-ochre/50 transition-colors reveal">
+          <div class="w-12 h-12 rounded-xl bg-ochre/20 text-ochre flex items-center justify-center text-xl mb-5">
+            <i class="fa-solid fa-wine-glass"></i>
+          </div>
+          <h3 data-i18n="l4_t" class="font-serif text-xl font-bold mb-2">Movida & Gastronomia</h3>
+          <p data-i18n="l4_d" class="text-sm text-cream/75 leading-relaxed">
+            Tra Corso Vittorio Emanuele e Via Torrearsa, con negozi, ristoranti, pub, bar e street food tipici.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. GALLERIA (Bento Grid + Miniature + Lightbox) -->
+  <section id="galleria" class="py-20 sm:py-28 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span data-i18n="gal_tag" class="text-cactus font-semibold uppercase tracking-[0.2em] text-xs">Atmosfere</span>
+        <h2 data-i18n="gal_title" class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-navy mt-2 mb-3">
+          Galleria
+        </h2>
+        <p data-i18n="gal_sub" class="text-navy/70 text-sm sm:text-base">
+          Clicca su una foto o su una miniatura per ingrandirla e scoprire tutti gli spazi della dimora.
+        </p>
+      </div>
+
+      <!-- Griglia Asimmetrica (Bento - prime 4 foto in evidenza) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:auto-rows-[230px] reveal">
+        <!-- Foto 1 (Grande in evidenza: occupa 2 colonne e 2 righe su desktop) -->
+        <button type="button" onclick="openLightbox(0)" class="group relative overflow-hidden rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 h-72 sm:h-80 lg:h-full lg:col-span-2 lg:row-span-2 text-left focus:outline-none focus:ring-2 focus:ring-ochre">
+          <img src="img/cucina.jpg" onerror="this.src='https://placehold.co/900x700/C89B3C/12263A?text=Cucina+Attrezzata'" alt="Cucina attrezzata" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 flex items-end justify-between text-white">
+            <div>
+              <span data-i18n="g1_tag" class="text-[11px] uppercase tracking-[0.18em] text-ochre-light font-semibold">Volte Storiche</span>
+              <h3 data-i18n="g1_t" class="font-serif text-2xl font-bold mt-0.5">Cucina Attrezzata</h3>
+            </div>
+            <span class="w-10 h-10 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center group-hover:bg-ochre group-hover:text-navy transition-colors">
+              <i class="fa-solid fa-expand text-sm"></i>
+            </span>
+          </div>
+        </button>
+
+        <!-- Foto 2 (Panoramica orizzontale in alto a destra) -->
+        <button type="button" onclick="openLightbox(1)" class="group relative overflow-hidden rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 h-64 lg:h-full lg:col-span-2 text-left focus:outline-none focus:ring-2 focus:ring-ochre">
+          <img src="img/galleria-2.jpg" onerror="this.src='https://placehold.co/800x450/12263A/FAF7F2?text=Interni'" alt="Interni dell'appartamento" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between text-white">
+            <div>
+              <span data-i18n="g2_tag" class="text-[10px] uppercase tracking-[0.18em] text-ochre-light font-semibold">Dettagli</span>
+              <h3 data-i18n="g2_t" class="font-serif text-xl font-bold mt-0.5">Gli Interni</h3>
+            </div>
+            <span class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center group-hover:bg-ochre group-hover:text-navy transition-colors">
+              <i class="fa-solid fa-expand text-xs"></i>
+            </span>
+          </div>
+        </button>
+
+        <!-- Foto 3 (In basso a destra - sinistra) -->
+        <button type="button" onclick="openLightbox(2)" class="group relative overflow-hidden rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 h-64 lg:h-full text-left focus:outline-none focus:ring-2 focus:ring-ochre">
+          <img src="img/galleria-3.jpg" onerror="this.src='https://placehold.co/600x500/F0EAE1/12263A?text=Soggiorno'" alt="Zona giorno" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between text-white">
+            <div>
+              <span data-i18n="g3_tag" class="text-[10px] uppercase tracking-[0.18em] text-ochre-light font-semibold">Relax</span>
+              <h3 data-i18n="g3_t" class="font-serif text-lg font-bold mt-0.5">Zona Giorno</h3>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center group-hover:bg-ochre group-hover:text-navy transition-colors">
+              <i class="fa-solid fa-expand text-xs"></i>
+            </span>
+          </div>
+        </button>
+
+        <!-- Foto 4 (In basso a destra - destra) -->
+        <button type="button" onclick="openLightbox(3)" class="group relative overflow-hidden rounded-3xl shadow-md hover:shadow-2xl transition-all duration-500 h-64 lg:h-full text-left focus:outline-none focus:ring-2 focus:ring-ochre">
+          <img src="img/galleria-4.jpg" onerror="this.src='https://placehold.co/600x500/3E6B48/FAF7F2?text=Bagno'" alt="Bagno ristrutturato" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5 flex items-end justify-between text-white">
+            <div>
+              <span data-i18n="g4_tag" class="text-[10px] uppercase tracking-[0.18em] text-ochre-light font-semibold">Comfort</span>
+              <h3 data-i18n="g4_t" class="font-serif text-lg font-bold mt-0.5">Bagno Ristrutturato</h3>
+            </div>
+            <span class="w-8 h-8 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center group-hover:bg-ochre group-hover:text-navy transition-colors">
+              <i class="fa-solid fa-expand text-xs"></i>
+            </span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Striscia di miniature per tutte le foto (scorre orizzontalmente su mobile) -->
+      <div class="mt-8 reveal">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-semibold uppercase tracking-[0.18em] text-navy/60" data-i18n="gal_thumbs_label">
+            Tutte le foto
+          </span>
+          <button type="button" onclick="openLightbox(0)" class="text-xs font-semibold text-cactus hover:text-ochre-dark transition-colors flex items-center space-x-1.5">
+            <i class="fa-solid fa-images"></i>
+            <span data-i18n="gal_open_all">Apri galleria completa</span>
+          </button>
+        </div>
+        <div id="gallery-thumbs" class="flex gap-3 overflow-x-auto pb-2 snap-x">
+          <!-- Popolato automaticamente da JavaScript in base a galleryItems -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Lightbox a schermo intero con miniature -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-navy-dark/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6" onclick="closeLightbox()">
+    <button type="button" onclick="closeLightbox()" aria-label="Chiudi" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-ochre text-white hover:text-navy flex items-center justify-center transition-colors z-10">
+      <i class="fa-solid fa-xmark text-xl"></i>
+    </button>
+
+    <button type="button" onclick="changeLightbox(-1); event.stopPropagation();" aria-label="Precedente" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-ochre text-white hover:text-navy flex items-center justify-center transition-colors z-10">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="max-w-5xl w-full flex flex-col items-center my-auto" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="max-h-[65vh] sm:max-h-[68vh] w-auto rounded-2xl shadow-2xl border border-white/10 object-contain">
+      <div class="mt-3 text-center text-white">
+        <p id="lightbox-caption" class="font-serif text-lg sm:text-xl font-semibold"></p>
+        <p id="lightbox-counter" class="text-xs text-ochre-light mt-0.5 tracking-widest uppercase"></p>
+      </div>
+    </div>
+
+    <button type="button" onclick="changeLightbox(1); event.stopPropagation();" aria-label="Successiva" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-ochre text-white hover:text-navy flex items-center justify-center transition-colors z-10">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+
+    <!-- Striscia miniature dentro il Lightbox -->
+    <div id="lightbox-thumbs" class="mt-4 w-full max-w-4xl flex gap-2.5 overflow-x-auto justify-start sm:justify-center pb-1 px-2" onclick="event.stopPropagation()">
+      <!-- Popolato automaticamente da JavaScript -->
+    </div>
+  </div>
+
+  <!-- 7. DOVE SIAMO & CONTATTI -->
+  <section id="dove-siamo" class="py-20 sm:py-28 bg-cream-dark">
+    <div id="contatti" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 reveal">
+          <span data-i18n="cont_tag" class="text-cactus font-semibold uppercase tracking-[0.2em] text-xs">Posizione & Riferimenti</span>
+          <h2 data-i18n="cont_title" class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 mb-6">
+            Dove Siamo & Contatti
+          </h2>
+          <p data-i18n="cont_desc" class="text-navy/80 mb-8 leading-relaxed">
+            La struttura si trova nel cuore del <strong>centro storico di Trapani</strong>, tra Corso Vittorio Emanuele e Via Torrearsa, al secondo piano (senza ascensore) di un palazzo di fine '800.
+          </p>
+
+          <div class="space-y-5 bg-white p-6 rounded-2xl shadow-sm border border-navy/5">
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-full bg-navy/5 text-navy flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div>
+                <h4 data-i18n="addr_t" class="font-semibold text-navy text-sm">Indirizzo</h4>
+                <p class="text-sm text-navy/70">Via Giuseppe Verdi 13<br>91100 Trapani (TP) — Sicilia</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-full bg-navy/5 text-navy flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div>
+                <h4 data-i18n="phone_t" class="font-semibold text-navy text-sm">Recapito Telefonico dell'Host</h4>
+                <a href="tel:+393472736497" class="text-sm text-cactus hover:underline font-medium block">
+                  Rino: +39 347 273 6497
+                </a>
+                <a href="https://wa.me/393472736497" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 mt-1.5 text-xs font-semibold text-white bg-[#25D366] hover:bg-[#1ebe57] px-3 py-1.5 rounded-full transition-colors">
+                  <i class="fa-brands fa-whatsapp text-sm"></i>
+                  <span data-i18n="wa_btn">Scrivici su WhatsApp</span>
+                </a>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-full bg-navy/5 text-navy flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-language"></i>
+              </div>
+              <div>
+                <h4 data-i18n="dimora_f2_t" class="font-semibold text-navy text-sm">Lingua parlata</h4>
+                <p data-i18n="dimora_f2_d" class="text-sm text-navy/70">Italiano</p>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4">
+              <div class="w-10 h-10 rounded-full bg-navy/5 text-navy flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-globe"></i>
+              </div>
+              <div>
+                <h4 data-i18n="web_t" class="font-semibold text-navy text-sm">Sito Web Ufficiale</h4>
+                <a href="https://www.ficodindiatrapani.it" target="_blank" rel="noopener noreferrer" class="text-sm text-cactus hover:underline font-medium">
+                  www.ficodindiatrapani.it
+                </a>
+              </div>
+            </div>
+            <div class="flex items-start space-x-4 pt-3 border-t border-navy/10">
+              <div class="w-10 h-10 rounded-full bg-ochre/15 text-ochre-dark flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-id-card"></i>
+              </div>
+              <div>
+                <h4 data-i18n="cin_t" class="font-semibold text-navy text-sm">Codice Identificativo Nazionale (CIN)</h4>
+                <p class="text-sm font-mono text-navy/80 tracking-wide">IT081021C24HUCVPKV</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modulo Richiesta Disponibilità (invio via WhatsApp) -->
+        <div class="lg:col-span-7 reveal">
+          <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-navy/5">
+            <h3 data-i18n="form_title" class="font-serif text-2xl sm:text-3xl font-bold text-navy mb-2">Richiedi Disponibilità</h3>
+            <p data-i18n="form_sub" class="text-sm text-navy/70 mb-8">Compila il modulo per inviare la tua richiesta direttamente su <strong>WhatsApp</strong> a Rino (+39 347 273 6497).</p>
+
+            <form id="booking-form" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="nome" data-i18n="lbl_name" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Nome e Cognome *</label>
+                  <input type="text" id="nome" required placeholder="Mario Rossi" class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ochre transition-all text-sm">
+                </div>
+                <div>
+                  <label for="email" data-i18n="lbl_email" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Email *</label>
+                  <input type="email" id="email" required placeholder="mario.rossi@esempio.it" class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ochre transition-all text-sm">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div>
+                  <label for="checkin" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Check-in</label>
+                  <input type="date" id="checkin" class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ochre transition-all text-sm">
+                </div>
+                <div>
+                  <label for="checkout" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Check-out</label>
+                  <input type="date" id="checkout" class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ochre transition-all text-sm">
+                </div>
+                <div>
+                  <label for="ospiti" data-i18n="lbl_guests" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Ospiti</label>
+                  <select id="ospiti" class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ochre transition-all text-sm">
+                    <option value="1" data-i18n="opt_g1">1 Ospite</option>
+                    <option value="2" selected data-i18n="opt_g2">2 Ospiti</option>
+                    <option value="3" data-i18n="opt_g3">3 Ospiti</option>
+                    <option value="4" data-i18n="opt_g4">4 Ospiti</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="appartamento" data-i18n="lbl_apt" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Sistemazione di interesse</label>
+                <select id="appartamento" class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ochre transition-all text-sm">
+                  <option value="Qualsiasi sistemazione" data-i18n="opt_any">Qualsiasi sistemazione disponibile</option>
+                  <option value="Appartamento Opuntia" data-i18n="opt_opuntia">Appartamento "Opuntia" (1 camera + divano letto)</option>
+                  <option value="Appartamento Fico d'India" data-i18n="opt_fico">Appartamento "Fico d'India" (2 camere da letto)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="messaggio" data-i18n="lbl_msg" class="block text-xs font-semibold uppercase tracking-wider text-navy/80 mb-1.5">Messaggio</label>
+                <textarea id="messaggio" rows="3" placeholder="Scrivi eventuali richieste particolari..." class="w-full px-4 py-3 rounded-xl border border-navy/15 bg-cream/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-ochre transition-all text-sm resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-xl bg-ochre text-navy font-bold text-base hover:bg-ochre-light transition-all shadow-lg flex items-center justify-center space-x-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span data-i18n="btn_send_wa">Invia Richiesta su WhatsApp</span>
+              </button>
+            </form>
+
+            <div id="form-feedback" class="hidden mt-6 p-4 rounded-xl bg-cactus/10 border border-cactus/30 text-cactus-dark text-sm flex items-start space-x-3">
+              <i class="fa-solid fa-circle-check text-lg mt-0.5 text-cactus"></i>
+              <div>
+                <p data-i18n="fb_head" class="font-semibold">WhatsApp pronto per l'invio!</p>
+                <p id="feedback-text" class="mt-1 text-cactus-dark/90"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-dark text-cream/70 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <span class="font-serif text-xl font-bold text-white">Fico d'India Casa Vacanze</span>
+        <span class="mx-2 text-white/30">|</span>
+        <span class="text-xs">Via Giuseppe Verdi 13, 91100 Trapani TP</span>
+        <span class="mx-2 text-white/30">|</span>
+        <span class="text-xs font-mono">CIN: IT081021C24HUCVPKV</span>
+      </div>
+      <div class="text-xs">
+        &copy; <span id="current-year"></span> <a href="https://www.ficodindiatrapani.it" class="text-ochre hover:underline">www.ficodindiatrapani.it</a> — <span data-i18n="footer_rights">Tutti i diritti riservati.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Pulsante flottante WhatsApp -->
+  <a
+    href="https://wa.me/393472736497?text=Ciao%20Rino%2C%20vorrei%20informazioni%20su%20Fico%20d%27India%20Casa%20Vacanze%20a%20Trapani."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Contattaci su WhatsApp"
+    class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white shadow-xl flex items-center justify-center text-2xl hover:bg-[#1ebe57] hover:scale-105 transition-all"
+  >
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Script interattivi, Galleria + Miniature + Lightbox & Traduzioni IT / EN -->
+  <script>
+    let currentLang = 'it';
+
+    const translations = {
+      it: {
+        brand_sub: 'Casa Vacanze • Trapani',
+        nav_home: 'Home',
+        nav_dimora: 'La Dimora',
+        nav_appartamenti: 'Appartamenti',
+        nav_prezzi: 'Prezzi',
+        nav_galleria: 'Galleria',
+        nav_dove: 'Dove Siamo',
+        nav_contatti: 'Contatti',
+        nav_cta: 'Richiedi Disponibilità',
+        hero_badge: 'Nel cuore di Trapani, tra mare storia e tradizioni',
+        hero_subtitle: 'Casa Vacanze',
+        hero_desc: 'Appartamento ristrutturato con volte storiche, vista mare e Cattedrale, a due passi dalla spiaggia e dagli imbarchi per le Isole Egadi.',
+        hero_btn1: 'Scopri gli Appartamenti',
+        hero_btn2: 'Vedi Tariffe 2026',
+        dimora_tag: 'La Dimora',
+        dimora_title: 'Un autentico rifugio ottocentesco',
+        dimora_p1: 'Appartamento posizionato in un <strong>palazzo risalente alla fine dell’800, secondo piano (senza ascensore)</strong> nel centro storico di Trapani. Il recente intervento di ristrutturazione ha riportato alla luce le tipiche <strong>volte alla “trapanese”, realizzate in tavelline di terracotta</strong>, valorizzate da un gioco di luci.',
+        dimora_p2: 'La posizione strategica vi permetterà di raggiungere a piedi la spiaggia, i monumenti e l\'imbarco alle Isole Egadi. Ubicato tra il corso principale (<strong>Corso Vittorio Emanuele</strong>) e <strong>Via Torrearsa</strong> — aree pedonali nelle quali si svolge la movida, con negozi, ristoranti, pub, bar e street food tipici.',
+        dimora_quote: '"La passione per i viaggi, due figli sposati con persone del nord Europa tra Francia ed Inghilterra, hanno fatto crescere in noi la voglia di fare conoscere ad altri la nostra storia, il patrimonio artistico/monumentale, la nostra gastronomia e le bellezze naturalistiche."',
+        dimora_f1_t: "Palazzo di Fine '800",
+        dimora_f1_d: '2° piano (senza ascensore)',
+        dimora_f2_t: 'Lingua parlata',
+        dimora_f2_d: 'Italiano',
+        dimora_badge: 'Stile e charme siciliano nel cuore pedonale di Trapani.',
+        apt_tag: 'Ospitalità & Comfort',
+        apt_title: 'I Nostri Appartamenti',
+        apt_sub: 'Due soluzioni luminose e ristrutturate, con volte storiche in terracotta e balconi con vista mare e Cattedrale.',
+        apt1_badge: '1 Camera + Divano Letto',
+        apt1_title: 'Appartamento "Opuntia"',
+        apt1_desc: 'Con <strong>camera letto matrimoniale</strong>, <strong>soggiorno con divano letto</strong> e <strong>balconi vista mare e Cattedrale</strong>.',
+        apt2_badge: '2 Camere da Letto',
+        apt2_title: 'Appartamento "Fico d\'India"',
+        apt2_desc: 'Con <strong>due camere da letto</strong> e <strong>balconi vista mare e Cattedrale</strong> per vivere il cuore di Trapani in totale comfort.',
+        tag_double: 'Matrimoniale',
+        tag_sofa: 'Divano Letto',
+        tag_2beds: '2 Camere da Letto',
+        tag_view: 'Balconi Vista Mare & Cattedrale',
+        btn_availability: 'Richiedi Disponibilità',
+        kitchen_title: '<i class="fa-solid fa-utensils text-ochre"></i><span>Dotazioni Cucina</span>',
+        k1: 'Bollitore elettrico',
+        k2: 'Pentolame / Utensili',
+        k3: 'Tostapane',
+        k4: 'Macchina caffè a cialde',
+        k5: 'Bilancia pesa alimenti',
+        k6: 'Frullatore',
+        k7: 'Forno a microonde',
+        price_tag: 'Listino Ufficiale',
+        price_title: 'Tariffe Anno 2026',
+        price_sub: 'Prezzi per notte validi sia per l\'appartamento <strong>"Fico d\'India"</strong> che per <strong>"Opuntia"</strong> — <span class="text-cactus font-semibold">soggiorno minimo 4 notti</span>.',
+        th_month: 'Mese',
+        th_4p: '4 Persone',
+        th_3p: '3 Persone',
+        th_2p: '2 Persone',
+        th_1p: '1 Persona',
+        m_low: 'Gennaio, Febbraio, Marzo, Novembre, Dicembre',
+        m_mid: 'Aprile*, Maggio, Ottobre',
+        m_high: 'Giugno, Settembre',
+        m_peak: 'Luglio, Agosto',
+        easter_note: '* Settimana dal 2 al 7 aprile: supplemento del 10%.',
+        disc_title: '<i class="fa-solid fa-percent text-ochre"></i><span>Sconti Soggiorni Lunghi</span>',
+        d7_l: '7 notti',
+        d15_l: '15 notti',
+        d15_n: '1 cambio lenzuola gratis',
+        d30_l: '30 notti',
+        d30_n: '3 cambi lenzuola gratis',
+        pay_title: '<i class="fa-solid fa-wallet text-ochre"></i><span>Pagamento & Tassa</span>',
+        pay_desc: '<strong>Modalità di pagamento:</strong> anticipo del <strong>10%</strong> alla prenotazione e saldo al check-in.',
+        tax_title: 'Tassa di Soggiorno',
+        tax_d1: '• € 2,50 a persona al giorno (max 5 gg.)',
+        tax_d2: '• Bambini sotto i 10 anni esenti',
+        notes_title: '<i class="fa-solid fa-circle-info text-ochre"></i><span>Incluso & Regole</span>',
+        n1: 'Pulizia finale appartamento gratis',
+        n2: 'Detersivi e carta igienica gratis',
+        n3: 'Culla disponibile a richiesta, gratis',
+        n4: 'Bimbi fino a 2 anni gratis',
+        n5: 'Non fumatori',
+        n6: 'Non sono ammessi animali',
+        loc_tag: 'Posizione Centrale',
+        loc_title: 'Posizione & Collegamenti',
+        loc_sub: 'Vicino alla spiaggia, alle fermate di bus e ai terminal di aliscafi e navi.',
+        l1_t: 'Spiaggia & Storia',
+        l1_d: 'La spiaggia cittadina ed i siti di interesse storico del centro città sono raggiungibili a piedi in pochi minuti.',
+        l2_t: 'Isole Egadi',
+        l2_d: 'Vicino ai collegamenti con le Isole Egadi e al terminal di aliscafi e navi.',
+        l3_t: 'Bus & Aeroporti',
+        l3_d: 'Vicino alla fermata dei bus per gli aeroporti di Trapani Birgi e Palermo Punta Raisi, per Erice, San Vito Lo Capo e Palermo città.',
+        l4_t: 'Movida & Gastronomia',
+        l4_d: 'Tra Corso Vittorio Emanuele e Via Torrearsa, con negozi, ristoranti, pub, bar e street food tipici.',
+        gal_tag: 'Atmosfere',
+        gal_title: 'Galleria',
+        gal_sub: 'Clicca su una foto o su una miniatura per ingrandirla e scoprire tutti gli spazi della dimora.',
+        gal_thumbs_label: 'Tutte le foto',
+        gal_open_all: 'Apri galleria completa',
+        g1_tag: 'Volte Storiche',
+        g1_t: 'Cucina Attrezzata',
+        g2_tag: 'Dettagli',
+        g2_t: 'Gli Interni',
+        g3_tag: 'Relax',
+        g3_t: 'Zona Giorno',
+        g4_tag: 'Comfort',
+        g4_t: 'Bagno Ristrutturato',
+        cont_tag: 'Posizione & Riferimenti',
+        cont_title: 'Dove Siamo & Contatti',
+        cont_desc: 'La struttura si trova nel cuore del <strong>centro storico di Trapani</strong>, tra Corso Vittorio Emanuele e Via Torrearsa, al secondo piano (senza ascensore) di un palazzo di fine \'800.',
+        addr_t: 'Indirizzo',
+        phone_t: 'Recapito Telefonico dell\'Host',
+        wa_btn: 'Scrivici su WhatsApp',
+        web_t: 'Sito Web Ufficiale',
+        cin_t: 'Codice Identificativo Nazionale (CIN)',
+        form_title: 'Richiedi Disponibilità',
+        form_sub: 'Compila il modulo per inviare la tua richiesta direttamente su <strong>WhatsApp</strong> a Rino (+39 347 273 6497).',
+        lbl_name: 'Nome e Cognome *',
+        lbl_email: 'Email *',
+        lbl_guests: 'Ospiti',
+        opt_g1: '1 Ospite',
+        opt_g2: '2 Ospiti',
+        opt_g3: '3 Ospiti',
+        opt_g4: '4 Ospiti',
+        lbl_apt: 'Sistemazione di interesse',
+        opt_any: 'Qualsiasi sistemazione disponibile',
+        opt_opuntia: 'Appartamento "Opuntia" (1 camera + divano letto)',
+        opt_fico: 'Appartamento "Fico d\'India" (2 camere da letto)',
+        lbl_msg: 'Messaggio',
+        btn_send_wa: 'Invia Richiesta su WhatsApp',
+        fb_head: 'WhatsApp pronto per l\'invio!',
+        footer_rights: 'Tutti i diritti riservati.'
+      },
+      en: {
+        brand_sub: 'Holiday Home • Trapani',
+        nav_home: 'Home',
+        nav_dimora: 'The House',
+        nav_appartamenti: 'Apartments',
+        nav_prezzi: 'Rates',
+        nav_galleria: 'Gallery',
+        nav_dove: 'Location',
+        nav_contatti: 'Contact',
+        nav_cta: 'Request Availability',
+        hero_badge: 'In the heart of Trapani, between sea, history and tradition',
+        hero_subtitle: 'Holiday Home',
+        hero_desc: 'Renovated apartment with historic vaulted ceilings, sea and Cathedral views, steps from the beach and ferries to the Egadi Islands.',
+        hero_btn1: 'Explore Apartments',
+        hero_btn2: 'View 2026 Rates',
+        dimora_tag: 'The House',
+        dimora_title: 'An authentic 19th-century retreat',
+        dimora_p1: 'Located on the <strong>second floor (no elevator) of a late 19th-century building</strong> in Trapani\'s historic center. The recent renovation uncovered the traditional <strong>"trapanese" terracotta vaulted ceilings</strong>, highlighted by warm lighting.',
+        dimora_p2: 'Its strategic location lets you walk to the beach, monuments, and the Egadi Islands ferry terminal. Set between the main promenade (<strong>Corso Vittorio Emanuele</strong>) and <strong>Via Torrearsa</strong> — pedestrian areas full of shops, restaurants, pubs, bars, and local street food.',
+        dimora_quote: '"Our passion for travel and our two children married to partners from Northern Europe (France and England) inspired us to share our history, artistic heritage, gastronomy, and natural beauty with guests from all over."',
+        dimora_f1_t: 'Late 1800s Building',
+        dimora_f1_d: '2nd floor (no elevator)',
+        dimora_f2_t: 'Spoken language',
+        dimora_f2_d: 'Italian',
+        dimora_badge: 'Sicilian style and charm in the pedestrian heart of Trapani.',
+        apt_tag: 'Hospitality & Comfort',
+        apt_title: 'Our Apartments',
+        apt_sub: 'Two bright, renovated apartments featuring historic terracotta vaults and balconies overlooking the sea and the Cathedral.',
+        apt1_badge: '1 Bedroom + Sofa Bed',
+        apt1_title: '"Opuntia" Apartment',
+        apt1_desc: 'Featuring a <strong>double bedroom</strong>, <strong>living room with sofa bed</strong>, and <strong>balconies with sea and Cathedral views</strong>.',
+        apt2_badge: '2 Bedrooms',
+        apt2_title: '"Fico d\'India" Apartment',
+        apt2_desc: 'Featuring <strong>two bedrooms</strong> and <strong>balconies with sea and Cathedral views</strong> to enjoy the heart of Trapani in full comfort.',
+        tag_double: 'Double Bed',
+        tag_sofa: 'Sofa Bed',
+        tag_2beds: '2 Bedrooms',
+        tag_view: 'Sea & Cathedral View Balconies',
+        btn_availability: 'Request Availability',
+        kitchen_title: '<i class="fa-solid fa-utensils text-ochre"></i><span>Kitchen Amenities</span>',
+        k1: 'Electric kettle',
+        k2: 'Cookware & utensils',
+        k3: 'Toaster',
+        k4: 'Pod coffee maker',
+        k5: 'Kitchen scale',
+        k6: 'Blender',
+        k7: 'Microwave oven',
+        price_tag: 'Official Price List',
+        price_title: '2026 Rates',
+        price_sub: 'Nightly rates valid for both <strong>"Fico d\'India"</strong> and <strong>"Opuntia"</strong> apartments — <span class="text-cactus font-semibold">minimum stay 4 nights</span>.',
+        th_month: 'Month',
+        th_4p: '4 Guests',
+        th_3p: '3 Guests',
+        th_2p: '2 Guests',
+        th_1p: '1 Guest',
+        m_low: 'January, February, March, November, December',
+        m_mid: 'April*, May, October',
+        m_high: 'June, September',
+        m_peak: 'July, August',
+        easter_note: '* Week of April 2–7: 10% surcharge.',
+        disc_title: '<i class="fa-solid fa-percent text-ochre"></i><span>Long Stay Discounts</span>',
+        d7_l: '7 nights',
+        d15_l: '15 nights',
+        d15_n: '1 free linen change',
+        d30_l: '30 nights',
+        d30_n: '3 free linen changes',
+        pay_title: '<i class="fa-solid fa-wallet text-ochre"></i><span>Payment & City Tax</span>',
+        pay_desc: '<strong>Payment terms:</strong> <strong>10%</strong> deposit upon booking and balance at check-in.',
+        tax_title: 'Tourist Tax',
+        tax_d1: '• € 2.50 per person per day (max 5 days)',
+        tax_d2: '• Children under 10 exempt',
+        notes_title: '<i class="fa-solid fa-circle-info text-ochre"></i><span>Included & House Rules</span>',
+        n1: 'Final cleaning included',
+        n2: 'Detergents and toilet paper included',
+        n3: 'Crib available on request, free',
+        n4: 'Children up to 2 years old stay free',
+        n5: 'No smoking',
+        n6: 'Pets not allowed',
+        loc_tag: 'Central Location',
+        loc_title: 'Location & Connections',
+        loc_sub: 'Close to the beach, bus stops, and hydrofoil/ferry terminals.',
+        l1_t: 'Beach & History',
+        l1_d: 'The city beach and historic landmarks of the center are just a few minutes away on foot.',
+        l2_t: 'Egadi Islands',
+        l2_d: 'Near connections to the Egadi Islands and the hydrofoil and ferry terminal.',
+        l3_t: 'Bus & Airports',
+        l3_d: 'Close to bus stops for Trapani Birgi and Palermo Punta Raisi airports, Erice, San Vito Lo Capo, and Palermo city.',
+        l4_t: 'Nightlife & Food',
+        l4_d: 'Between Corso Vittorio Emanuele and Via Torrearsa, surrounded by shops, restaurants, pubs, bars, and street food.',
+        gal_tag: 'Atmosphere',
+        gal_title: 'Gallery',
+        gal_sub: 'Click any photo or thumbnail to enlarge and explore all apartment spaces.',
+        gal_thumbs_label: 'All photos',
+        gal_open_all: 'Open full gallery',
+        g1_tag: 'Historic Vaults',
+        g1_t: 'Equipped Kitchen',
+        g2_tag: 'Details',
+        g2_t: 'The Interiors',
+        g3_tag: 'Relax',
+        g3_t: 'Living Area',
+        g4_tag: 'Comfort',
+        g4_t: 'Renovated Bathroom',
+        cont_tag: 'Location & Details',
+        cont_title: 'Location & Contact',
+        cont_desc: 'Located in the heart of <strong>Trapani\'s historic center</strong>, between Corso Vittorio Emanuele and Via Torrearsa, on the second floor (no elevator) of a late 19th-century building.',
+        addr_t: 'Address',
+        phone_t: 'Host Phone Number',
+        wa_btn: 'Chat on WhatsApp',
+        web_t: 'Official Website',
+        cin_t: 'National Identification Code (CIN)',
+        form_title: 'Request Availability',
+        form_sub: 'Fill out the form to send your inquiry directly via <strong>WhatsApp</strong> to Rino (+39 347 273 6497).',
+        lbl_name: 'Full Name *',
+        lbl_email: 'Email *',
+        lbl_guests: 'Guests',
+        opt_g1: '1 Guest',
+        opt_g2: '2 Guests',
+        opt_g3: '3 Guests',
+        opt_g4: '4 Guests',
+        lbl_apt: 'Apartment of interest',
+        opt_any: 'Any available apartment',
+        opt_opuntia: '"Opuntia" Apartment (1 bedroom + sofa bed)',
+        opt_fico: '"Fico d\'India" Apartment (2 bedrooms)',
+        lbl_msg: 'Message',
+        btn_send_wa: 'Send Request on WhatsApp',
+        fb_head: 'WhatsApp is ready to send!',
+        footer_rights: 'All rights reserved.'
+      }
+    };
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key] !== undefined) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+
+      const msgInput = document.getElementById('messaggio');
+      if (msgInput) {
+        msgInput.placeholder = lang === 'en' ? 'Write any special requests...' : 'Scrivi eventuali richieste particolari...';
+      }
+
+      const activeClass = 'bg-ochre text-navy';
+      const inactiveClass = 'text-white hover:text-ochre-light';
+
+      ['btn-it', 'btn-it-m'].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = `px-2.5 py-1 rounded-full font-semibold transition-colors ${lang === 'it' ? activeClass : inactiveClass}`;
+      });
+      ['btn-en', 'btn-en-m'].forEach(id => {
+        const b = document.getElementById(id);
+        if (!b) return;
+        b.className = `px-2.5 py-1 rounded-full font-semibold transition-colors ${lang === 'en' ? activeClass : inactiveClass}`;
+      });
+
+      renderGalleryThumbs();
+      if (!document.getElementById('lightbox').classList.contains('hidden')) {
+        updateLightbox();
+      }
+    }
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('header-scrolled', 'py-3');
+        navbar.classList.remove('py-4');
+      } else {
+        navbar.classList.remove('header-scrolled', 'py-3');
+        navbar.classList.add('py-4');
+      }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    function selectApartment(name) {
+      const select = document.getElementById('appartamento');
+      select.value = name;
+      document.getElementById('contatti').scrollIntoView({ behavior: 'smooth' });
+      select.focus();
+    }
+
+    // --- Galleria + Miniature + Lightbox ---
+    const galleryItems = [
+      { src: 'img/cucina.jpg', fallback: 'https://placehold.co/900x700/C89B3C/12263A?text=Cucina+Attrezzata', it: 'Cucina Attrezzata', en: 'Equipped Kitchen' },
+      { src: 'img/galleria-2.jpg', fallback: 'https://placehold.co/800x450/12263A/FAF7F2?text=Interni', it: 'Gli Interni', en: 'The Interiors' },
+      { src: 'img/galleria-3.jpg', fallback: 'https://placehold.co/600x500/F0EAE1/12263A?text=Soggiorno', it: 'Zona Giorno', en: 'Living Area' },
+      { src: 'img/galleria-4.jpg', fallback: 'https://placehold.co/600x500/3E6B48/FAF7F2?text=Bagno', it: 'Bagno Ristrutturato', en: 'Renovated Bathroom' },
+      // Esempio di foto aggiuntive: sostituisci src con i nomi dei tuoi file in img/
+      { src: 'img/galleria-5.jpg', fallback: 'https://placehold.co/600x500/1B3A57/FAF7F2?text=Camera+Opuntia', it: 'Camera Opuntia', en: 'Opuntia Bedroom' },
+      { src: 'img/galleria-6.jpg', fallback: 'https://placehold.co/600x500/2D5035/FAF7F2?text=Balcone+Vista+Mare', it: 'Balcone Vista Mare', en: 'Sea View Balcony' },
+      { src: 'img/galleria-7.jpg', fallback: 'https://placehold.co/600x500/A67E2B/FAF7F2?text=Dettaglio+Volte', it: 'Volte in Terracotta', en: 'Terracotta Vaults' },
+      { src: 'img/galleria-8.jpg', fallback: 'https://placehold.co/600x500/12263A/C89B3C?text=Vista+Cattedrale', it: 'Vista Cattedrale', en: 'Cathedral View' }
+    ];
+    let currentLightboxIndex = 0;
+
+    function renderGalleryThumbs() {
+      const pageContainer = document.getElementById('gallery-thumbs');
+      if (!pageContainer) return;
+      pageContainer.innerHTML = galleryItems.map((item, idx) => `
+        <button
+          type="button"
+          onclick="openLightbox(${idx})"
+          class="snap-start shrink-0 w-24 h-20 sm:w-28 sm:h-20 rounded-xl overflow-hidden border-2 border-white shadow-sm hover:border-ochre hover:scale-105 transition-all focus:outline-none focus:ring-2 focus:ring-ochre"
+          title="${currentLang === 'en' ? item.en : item.it}"
+        >
+          <img
+            src="${item.src}"
+            onerror="this.src='${item.fallback}'"
+            alt="${currentLang === 'en' ? item.en : item.it}"
+            class="w-full h-full object-cover"
+          >
+        </button>
+      `).join('');
+    }
+
+    function renderLightboxThumbs() {
+      const lbContainer = document.getElementById('lightbox-thumbs');
+      if (!lbContainer) return;
+      lbContainer.innerHTML = galleryItems.map((item, idx) => `
+        <button
+          type="button"
+          onclick="currentLightboxIndex=${idx}; updateLightbox();"
+          class="shrink-0 w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden border-2 transition-all ${idx === currentLightboxIndex ? 'border-ochre opacity-100 scale-105' : 'border-white/20 opacity-60 hover:opacity-100'}"
+        >
+          <img
+            src="${item.src}"
+            onerror="this.src='${item.fallback}'"
+            alt="${currentLang === 'en' ? item.en : item.it}"
+            class="w-full h-full object-cover"
+          >
+        </button>
+      `).join('');
+    }
+
+    function updateLightbox() {
+      const item = galleryItems[currentLightboxIndex];
+      const img = document.getElementById('lightbox-img');
+      img.onerror = () => { img.src = item.fallback; };
+      img.src = item.src;
+      img.alt = currentLang === 'en' ? item.en : item.it;
+      document.getElementById('lightbox-caption').textContent = currentLang === 'en' ? item.en : item.it;
+      document.getElementById('lightbox-counter').textContent = `${currentLightboxIndex + 1} / ${galleryItems.length}`;
+      renderLightboxThumbs();
+    }
+
+    function openLightbox(index) {
+      currentLightboxIndex = index;
+      updateLightbox();
+      document.getElementById('lightbox').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function changeLightbox(step) {
+      currentLightboxIndex = (currentLightboxIndex + step + galleryItems.length) % galleryItems.length;
+      updateLightbox();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('lightbox');
+      if (modal.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') changeLightbox(1);
+      if (e.key === 'ArrowLeft') changeLightbox(-1);
+    });
+
+    // Genera subito le miniature al caricamento della pagina
+    renderGalleryThumbs();
+
+    // --- Form Prenotazione WhatsApp ---
+    const form = document.getElementById('booking-form');
+    const feedback = document.getElementById('form-feedback');
+    const feedbackText = document.getElementById('feedback-text');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const checkin = document.getElementById('checkin').value || (currentLang === 'en' ? 'Not specified' : 'Non specificato');
+      const checkout = document.getElementById('checkout').value || (currentLang === 'en' ? 'Not specified' : 'Non specificato');
+      const ospiti = document.getElementById('ospiti').value;
+      const appartamento = document.getElementById('appartamento').value;
+      const messaggio = document.getElementById('messaggio').value.trim();
+
+      const textLines = currentLang === 'en'
+        ? [
+            `Hi Rino, I would like to request availability for Fico d'India Casa Vacanze:`,
+            `• Name: ${nome}`,
+            `• Email: ${email}`,
+            `• Apartment: ${appartamento}`,
+            `• Guests: ${ospiti}`,
+            `• Check-in: ${checkin}`,
+            `• Check-out: ${checkout}`,
+            messaggio ? `• Notes: ${messaggio}` : ''
+          ]
+        : [
+            `Ciao Rino, vorrei richiedere disponibilità per Fico d'India Casa Vacanze:`,
+            `• Nome: ${nome}`,
+            `• Email: ${email}`,
+            `• Sistemazione: ${appartamento}`,
+            `• Ospiti: ${ospiti}`,
+            `• Check-in: ${checkin}`,
+            `• Check-out: ${checkout}`,
+            messaggio ? `• Note: ${messaggio}` : ''
+          ];
+
+      const waUrl = `https://wa.me/393472736497?text=${encodeURIComponent(textLines.filter(Boolean).join('\n'))}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+
+      feedbackText.textContent = currentLang === 'en'
+        ? `Thank you ${nome}, WhatsApp is opening with your request for "${appartamento}" (${ospiti} guests). If it doesn't open automatically, message Rino at +39 347 273 6497.`
+        : `Grazie ${nome}, si sta aprendo WhatsApp con la tua richiesta per "${appartamento}" (${ospiti} ospiti). Se non si apre automaticamente, scrivi a Rino al +39 347 273 6497.`;
+      feedback.classList.remove('hidden');
+      feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
