@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookie Policy | Fico d'India Casa Vacanze</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#12263A', light: '#1B3A57', dark: '#0A1724' },
+            cream: { DEFAULT: '#FAF7F2', dark: '#F0EAE1' },
+            ochre: { DEFAULT: '#C89B3C', light: '#DFB75E', dark: '#A67E2B' },
+            cactus: { DEFAULT: '#3E6B48', light: '#52875E', dark: '#2D5035' }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-cream text-navy font-sans antialiased">
+
+  <!-- Header -->
+  <header class="bg-navy text-white py-4 shadow-md sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between">
+      <a href="index.html" class="flex items-center space-x-3 hover:text-ochre-light transition-colors">
+        <i class="fa-solid fa-arrow-left text-ochre"></i>
+        <span class="font-serif text-lg sm:text-xl font-bold">Fico d'India Casa Vacanze</span>
+      </a>
+      <div class="flex items-center bg-white/10 rounded-full p-1 border border-white/20 text-xs">
+        <button type="button" onclick="setLang('it')" id="btn-it" class="px-2.5 py-1 rounded-full font-semibold bg-ochre text-navy transition-colors">IT</button>
+        <button type="button" onclick="setLang('en')" id="btn-en" class="px-2.5 py-1 rounded-full font-semibold text-white hover:text-ochre-light transition-colors">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenuto Italiano -->
+  <main id="content-it" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="bg-white rounded-3xl shadow-xl border border-navy/5 p-8 sm:p-12 space-y-8">
+      <div class="border-b border-navy/10 pb-6">
+        <span class="text-cactus font-semibold uppercase tracking-[0.2em] text-xs">Informativa Estesa</span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">Cookie Policy</h1>
+        <p class="text-sm text-navy/60 mt-2">Ultimo aggiornamento: dicembre 2026</p>
+      </div>
+
+      <section class="space-y-3 text-sm sm:text-base text-navy/85 leading-relaxed">
+        <h2 class="font-serif text-xl font-bold text-navy">1. Cosa sono i cookie</h2>
+        <p>I cookie sono piccoli file di testo che i siti visitati inviano al browser dell'utente, dove vengono memorizzati per essere poi ritrasmessi agli stessi siti alla visita successiva.</p>
+      </section>
+
+      <section class="space-y-3 text-sm sm:text-base text-navy/85 leading-relaxed">
+        <h2 class="font-serif text-xl font-bold text-navy">2. Cookie utilizzati da questo sito</h2>
+        <p>Il sito <strong>www.ficodindiatrapani.it</strong> (titolare: <strong>Melchiorre Marino</strong>, Piazza Umberto I, n. 8 – 91100 Trapani, <a href="mailto:marino.rino.1958@gmail.com" class="text-cactus hover:underline">marino.rino.1958@gmail.com</a>) <strong>non utilizza cookie di profilazione</strong> né cookie di marketing o tracciamento/analytics di terze parti.</p>
+        <p>Per questo motivo, in conformità alle Linee guida del Garante per la protezione dei dati personali, non è necessario mostrare un banner di consenso preventivo.</p>
+      </section>
+
+      <section class="space-y-3 text-sm sm:text-base text-navy/85 leading-relaxed">
+        <h2 class="font-serif text-xl font-bold text-navy">3. Risorse esterne</h2>
+        <p>Per garantire la corretta resa grafica, la pagina richiama alcune risorse esterne (font di <strong>Google Fonts</strong>, icone di <strong>Font Awesome</strong> e libreria grafica <strong>Tailwind CSS</strong>). Questi servizi non impostano cookie di profilazione tramite questo sito, ma possono rilevare dati tecnici standard di connessione (come l'indirizzo IP) necessari al caricamento delle risorse.</p>
+        <p>Inoltre, il collegamento al servizio <strong>WhatsApp</strong> consente di avviare una conversazione esterna al sito, regolata dall'informativa di Meta Platforms Ireland Ltd.</p>
+      </section>
+
+      <section class="space-y-3 text-sm sm:text-base text-navy/85 leading-relaxed">
+        <h2 class="font-serif text-xl font-bold text-navy">4. Come gestire i cookie dal browser</h2>
+        <p>L'utente può in qualsiasi momento disabilitare o eliminare i cookie tramite le impostazioni del proprio browser (Chrome, Safari, Firefox, Edge).</p>
+      </section>
+
+      <div class="pt-6 border-t border-navy/10 flex flex-wrap gap-4 text-sm">
+        <a href="privacy.html" class="text-cactus font-semibold hover:underline">Vai alla Privacy Policy &rarr;</a>
+        <a href="index.html" class="text-navy/70 hover:text-navy ml-auto">&larr; Torna alla Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Contenuto Inglese -->
+  <main id="content-en" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <div class="bg-white rounded-3xl shadow-xl border border-navy/5 p-8 sm:p-12 space-y-8">
+      <div class="border-b border-navy/10 pb-6">
+        <span class="text-cactus font-semibold uppercase tracking-[0.2em] text-xs">Extended Notice</span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2">Cookie Policy</h1>
+        <p class="text-sm text-navy/60 mt-2">Last updated: December 2026</p>
+      </div>
+
+      <section class="space-y-3 text-sm sm:text-base text-navy/85 leading-relaxed">
+        <h2 class="font-serif text-xl font-bold text-navy">1. What are cookies</h2>
+        <p>Cookies are small text files sent by websites to your browser, where they are stored and sent back to the same websites on your next visit.</p>
+      </section>
+
+      <section class="space-y-3 text-sm sm:text-base text-navy/85 leading-relaxed">
+        <h2 class="font-serif text-xl font-bold text-navy">2. Cookies used by this site</h2>
+        <p><strong>www.ficodindiatrapani.it</strong> (owner: <strong>Melchiorre Marino</strong>, Piazza Umberto I, n. 8 – 91100 Trapani, <a href="mailto:marino.rino.1958@gmail.com" class="text-cactus hover:underline">marino.rino.1958@gmail.com</a>) <strong>does not use profiling cookies</strong>, marketing cookies, or third-party analytics/tracking cookies.</p>
+        <p>Therefore, no prior consent cookie banner is required.</p>
+      </section>
+
+      <section class="space-y-3 text-sm sm:text-base text-navy/85 leading-relaxed">
+        <h2 class="font-serif text-xl font-bold text-navy">3. External resources</h2>
+        <p>To display properly, this website loads external styling resources (<strong>Google Fonts</strong>, <strong>Font Awesome</strong>, and <strong>Tailwind CSS</strong>). These services do not set profiling cookies through this site, though they may receive standard technical connection data (such as your IP address) to deliver the files.</p>
+        <p>Additionally, the <strong>WhatsApp</strong> link opens an external messaging service governed by Meta Platforms Ireland Ltd.'s policies.</p>
+      </section>
+
+      <section class="space-y-3 text-sm sm:text-base text-navy/85 leading-relaxed">
+        <h2 class="font-serif text-xl font-bold text-navy">4. Managing cookies in your browser</h2>
+        <p>You can disable or delete cookies at any time through your browser settings (Chrome, Safari, Firefox, Edge).</p>
+      </section>
+
+      <div class="pt-6 border-t border-navy/10 flex flex-wrap gap-4 text-sm">
+        <a href="privacy.html" class="text-cactus font-semibold hover:underline">Go to Privacy Policy &rarr;</a>
+        <a href="index.html" class="text-navy/70 hover:text-navy ml-auto">&larr; Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-navy-dark text-cream/70 py-8 text-center text-xs">
+    &copy; 2026 Fico d'India Casa Vacanze • Melchiorre Marino • CIN: IT081021C24HUCVPKV
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      document.getElementById('content-it').classList.toggle('hidden', lang !== 'it');
+      document.getElementById('content-en').classList.toggle('hidden', lang !== 'en');
+      document.getElementById('btn-it').className = `px-2.5 py-1 rounded-full font-semibold transition-colors ${lang === 'it' ? 'bg-ochre text-navy' : 'text-white hover:text-ochre-light'}`;
+      document.getElementById('btn-en').className = `px-2.5 py-1 rounded-full font-semibold transition-colors ${lang === 'en' ? 'bg-ochre text-navy' : 'text-white hover:text-ochre-light'}`;
+    }
+  </script>
+</body>
+</html>
